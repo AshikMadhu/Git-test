@@ -88,6 +88,8 @@ button { font: inherit; }
 .eyebrow { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .hero h1 { max-width: 320px; margin: 12px 0 9px; font-size: clamp(30px, 8vw, 39px); line-height: 1.1; letter-spacing: -.055em; }
 .hero p { max-width: 310px; margin: 0; color: #637d90; font-size: 13px; line-height: 1.7; }
+.quote-list { display: grid; gap: 9px; margin-top: 16px; }
+.quote-list blockquote { margin: 0; padding-left: 12px; border-left: 2px solid rgba(74,134,173,.34); color: #536d80; font-size: 11px; font-style: italic; line-height: 1.55; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 21px; }
 .cta {
   min-height: 45px;
@@ -114,9 +116,55 @@ button { font: inherit; }
 .hero-note { display: flex; align-items: center; gap: 7px; margin-top: 19px; color: #7890a0; font-size: 10px; }
 .hero-note span { color: #3a9a74; font-size: 13px; }
 
+.home-page .app {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  width: min(100% - 32px, 600px);
+  padding: 32px 0;
+}
+.home-page .topbar { animation: home-enter .65s ease-out both; }
+.home-page .hero {
+  padding: clamp(30px, 6vw, 48px);
+  animation: home-enter .75s cubic-bezier(.2,.7,.25,1) .08s both;
+}
+.home-page .hero h1 { max-width: 470px; font-size: clamp(40px, 8vw, 58px); }
+.home-page .hero p { max-width: 440px; font-size: 14px; }
+.home-page .quote-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.home-page .quote-list blockquote {
+  min-height: 66px;
+  padding: 10px 12px;
+  border: 0;
+  border-top: 1px solid rgba(74,134,173,.22);
+  color: #536d80;
+  font-size: 11px;
+  font-style: normal;
+  line-height: 1.6;
+}
+.home-page .hero .eyebrow { animation: home-enter .5s ease-out .16s both; }
+.home-page .hero h1 { animation: home-enter .55s ease-out .22s both; }
+.home-page .hero > p { animation: home-enter .55s ease-out .28s both; }
+.home-page .quote-list blockquote { animation: home-enter .55s ease-out both; }
+.home-page .quote-list blockquote:nth-child(1) { animation-delay: .34s; }
+.home-page .quote-list blockquote:nth-child(2) { animation-delay: .4s; }
+.home-page .quote-list blockquote:nth-child(3) { animation-delay: .46s; }
+.home-page .hero-actions { animation: home-enter .55s ease-out .5s both; }
+.home-page .hero-note { animation: home-enter .55s ease-out .56s both; }
+.home-page::before { animation: orbit-drift 22s ease-in-out infinite alternate; }
+
+@keyframes home-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes orbit-drift {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(-18px, 12px, 0) rotate(8deg); }
+}
+
 .calculator-section { margin-top: 26px; scroll-margin-top: 20px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin: 0 5px 11px; }
-.section-heading h2 { margin: 0; font-size: 16px; letter-spacing: -.03em; }
+.section-heading h1, .section-heading h2 { margin: 0; font-size: 16px; letter-spacing: -.03em; }
 .section-heading p { margin: 0; color: var(--muted); font-size: 10px; }
 .calculator {
   padding: 17px;
@@ -249,6 +297,11 @@ button { font: inherit; }
 @media (max-width: 380px) {
   .app, .game-shell { width: min(100% - 24px, 490px); padding-top: 18px; }
   .hero { padding: 23px 19px; border-radius: 23px; }
+  .home-page .app { width: min(100% - 24px, 490px); padding: 18px 0; }
+  .home-page .hero { padding: 25px 20px; }
+  .home-page .hero h1 { font-size: clamp(36px, 10vw, 44px); }
+  .home-page .quote-list { grid-template-columns: 1fr; gap: 7px; margin-top: 19px; }
+  .home-page .quote-list blockquote { min-height: 0; padding: 8px 10px; }
   .calculator { padding: 13px; }
   .keypad { gap: 7px; }
   .keypad button { height: 50px; border-radius: 13px; }
@@ -258,5 +311,5 @@ button { font: inherit; }
   .stat-label { font-size: 8px; letter-spacing: .08em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
