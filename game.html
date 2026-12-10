@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d7edfa">
+  <meta name="description" content="Race the clock in Math Sprint, a quick and playful mental maths challenge.">
+  <title>Math Sprint — Orbit</title>
+  <link rel="stylesheet" href="styles/app.css">
+  <script src="scripts/game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Orbit home">
+        <div class="brand-mark" aria-hidden="true">⌁</div>
+        <div>
+          <div class="brand-name">ORBIT</div>
+          <div class="brand-caption">Math play zone</div>
+        </div>
+      </a>
+      <a class="top-link" href="index.html#calculator">← Calculator</a>
+    </header>
+
+    <section class="game-card" aria-labelledby="game-title">
+      <div class="game-intro">
+        <div class="eyebrow">Quick thinking, big streaks</div>
+        <h1 id="game-title">Math Sprint</h1>
+        <p>How many can you solve in 60 seconds? Get answers right in a row to build your streak and level up.</p>
+      </div>
+
+      <div class="game-stats" aria-label="Game stats">
+        <div class="stat"><div class="stat-label">Score</div><div class="stat-value" id="score" aria-live="polite">0</div></div>
+        <div class="stat"><div class="stat-label">Streak</div><div class="stat-value" id="streak" aria-live="polite">0</div></div>
+        <div class="stat"><div class="stat-label">Level</div><div class="stat-value" id="level">1</div></div>
+        <div class="stat"><div class="stat-label">Seconds</div><div class="stat-value" id="time">60</div></div>
+      </div>
+
+      <div class="timer-track" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60">
+        <div class="timer-bar" id="timer-bar"></div>
+      </div>
+
+      <div class="question-card" aria-live="polite">
+        <div class="question-label">Solve this</div>
+        <div class="question" id="question">Ready when you are</div>
+        <div class="feedback" id="feedback">A fresh challenge every round</div>
+      </div>
+
+      <div class="answers" id="answers" aria-label="Choose your answer"></div>
+      <div class="page-footer">Tip: use keys 1–4 to answer even faster</div>
+    </section>
+  </main>
+
+  <div class="game-overlay" id="game-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+    <div class="overlay-card">
+      <div class="overlay-icon" aria-hidden="true">⚡</div>
+      <h2 id="overlay-title">Ready, set, think!</h2>
+      <p id="overlay-text">You have 60 seconds. Answer correctly to earn points and build a streak.</p>
+      <div class="final-score" id="final-score" hidden></div>
+      <div class="overlay-actions">
+      <button class="cta cta-primary" id="start-button" type="button">Start challenge</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
