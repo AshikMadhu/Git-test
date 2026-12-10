@@ -50,7 +50,43 @@
     body::before { top: -190px; right: -80px; box-shadow: 0 0 0 34px rgba(255,255,255,.18), 0 0 0 68px rgba(255,255,255,.1); }
     body::after { bottom: -240px; left: -100px; width: 430px; height: 430px; }
 
-    .app { width: min(100% - 32px, 390px); padding: 28px 0; }
+    .app { width: min(100% - 32px, 480px); padding: 28px 0; }
+    .calculator-view { width: min(100%, 390px); margin: 0 auto; }
+    .intro {
+      padding: clamp(26px, 6vw, 42px);
+      border: 1px solid rgba(255,255,255,.82);
+      border-radius: 30px;
+      background: rgba(248,252,255,.9);
+      box-shadow: 0 24px 70px rgba(40,83,112,.16), inset 0 1px rgba(255,255,255,.9);
+      backdrop-filter: blur(20px);
+    }
+    .intro .brand { margin-bottom: 42px; }
+    .intro-kicker { margin: 0 0 12px; color: #4a86ad; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .intro h1 { max-width: 380px; margin: 0; color: #20394c; font-size: clamp(36px, 9vw, 52px); font-weight: 600; letter-spacing: -.065em; line-height: 1.08; }
+    .intro-copy { max-width: 370px; margin: 17px 0 0; color: #647d90; font-size: 14px; line-height: 1.75; }
+    .hero-equation { margin: 27px 0 24px; padding: 15px 18px; border: 1px solid rgba(74,134,173,.12); border-radius: 15px; background: #edf7fc; color: #527d99; font: 500 17px "DM Mono", Consolas, monospace; }
+    .hero-equation span { padding: 0 7px; color: #8ca7b8; }
+    .quote-list { display: grid; gap: 12px; margin: 0 0 26px; }
+    .quote-list blockquote { margin: 0; padding-left: 14px; border-left: 2px solid #a9cfe5; color: #536d80; font-size: 12px; font-style: italic; line-height: 1.6; }
+    .start-button {
+      display: flex;
+      width: 100%;
+      height: 54px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 19px;
+      border: 0;
+      border-radius: 15px;
+      background: #397ba5;
+      box-shadow: 0 7px 18px rgba(57,123,165,.18);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .start-button:hover { border-color: transparent; background: #2f6d95; }
+    .start-button:active { transform: translateY(1px); }
+    .back-button { width: auto; height: auto; padding: 4px 0; border: 0; background: transparent; color: #647d90; font-size: 11px; }
+    .back-button:hover { border-color: transparent; background: transparent; color: #286f9c; }
     .topbar { display: flex; align-items: center; justify-content: space-between; margin: 0 5px 19px; }
     .brand { display: flex; gap: 10px; align-items: center; }
     .brand-mark {
@@ -149,7 +185,7 @@
 </head>
 <body>
   <main class="app">
-    <header class="topbar">
+    <section class="intro" id="intro" aria-labelledby="intro-title">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">⌁</div>
         <div>
@@ -157,48 +193,74 @@
           <div class="brand-caption">Everyday calculator</div>
         </div>
       </div>
-      <div class="keyboard-hint"><kbd>Enter</kbd> to calculate</div>
-    </header>
-
-    <section class="calculator" aria-label="Calculator">
-      <div class="display" aria-live="polite" aria-atomic="true">
-        <div class="display-label">Your expression</div>
-        <div class="expression" id="expression">0</div>
-        <div class="result" id="result">0</div>
+      <p class="intro-kicker">A little clarity, by the numbers</p>
+      <h1 id="intro-title">Make room for clear thinking.</h1>
+      <p class="intro-copy">From quick sums to powers and parentheses, Orbit keeps the numbers simple so you can focus on what comes next.</p>
+      <div class="hero-equation" aria-hidden="true">12 × 8 <span>=</span> 96</div>
+      <div class="quote-list" aria-label="Thoughts on numbers">
+        <blockquote>“Every big answer begins with one small calculation.”</blockquote>
+        <blockquote>“Good tools make room for better ideas.”</blockquote>
       </div>
-      <div class="keypad" id="keypad">
-        <button class="utility" data-action="clear" aria-label="Clear all">AC</button>
-        <button class="utility" data-value="(" aria-label="Open parenthesis">(</button>
-        <button class="utility" data-value=")" aria-label="Close parenthesis">)</button>
-        <button class="operator" data-action="backspace" aria-label="Delete last character">⌫</button>
-
-        <button class="utility" data-value="!" aria-label="Factorial">x!</button>
-        <button class="utility" data-value="^" aria-label="Power">xʸ</button>
-        <button class="utility" data-value="mod" aria-label="Modulo">mod</button>
-        <button class="operator" data-value="/" aria-label="Divide">÷</button>
-
-        <button data-value="7">7</button>
-        <button data-value="8">8</button>
-        <button data-value="9">9</button>
-        <button class="operator" data-value="*" aria-label="Multiply">×</button>
-
-        <button data-value="4">4</button>
-        <button data-value="5">5</button>
-        <button data-value="6">6</button>
-        <button class="operator" data-value="-" aria-label="Subtract">−</button>
-
-        <button data-value="1">1</button>
-        <button data-value="2">2</button>
-        <button data-value="3">3</button>
-        <button class="operator" data-value="+" aria-label="Add">+</button>
-
-        <button class="utility" data-action="sign" aria-label="Change sign">±</button>
-        <button data-value="0">0</button>
-        <button data-value=".">.</button>
-        <button class="equals" data-action="equals" aria-label="Equals">=</button>
-      </div>
+      <button class="start-button" id="startCalculator" type="button">
+        <span>Open the calculator</span><span aria-hidden="true">→</span>
+      </button>
     </section>
-    <div class="footer">Parentheses · powers · modulo · factorial · precise precedence</div>
+
+    <div class="calculator-view" id="calculatorView" hidden>
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">⌁</div>
+          <div>
+            <div class="brand-name">ORBIT</div>
+            <div class="brand-caption">Everyday calculator</div>
+          </div>
+        </div>
+        <div>
+          <button class="back-button" id="backToIntro" type="button">← Intro</button>
+          <span class="keyboard-hint"><kbd>Enter</kbd> to calculate</span>
+        </div>
+      </header>
+
+      <section class="calculator" aria-label="Calculator">
+        <div class="display" aria-live="polite" aria-atomic="true">
+          <div class="display-label">Your expression</div>
+          <div class="expression" id="expression">0</div>
+          <div class="result" id="result">0</div>
+        </div>
+        <div class="keypad" id="keypad">
+          <button class="utility" data-action="clear" aria-label="Clear all">AC</button>
+          <button class="utility" data-value="(" aria-label="Open parenthesis">(</button>
+          <button class="utility" data-value=")" aria-label="Close parenthesis">)</button>
+          <button class="operator" data-action="backspace" aria-label="Delete last character">⌫</button>
+
+          <button class="utility" data-value="!" aria-label="Factorial">x!</button>
+          <button class="utility" data-value="^" aria-label="Power">xʸ</button>
+          <button class="utility" data-value="mod" aria-label="Modulo">mod</button>
+          <button class="operator" data-value="/" aria-label="Divide">÷</button>
+
+          <button data-value="7">7</button>
+          <button data-value="8">8</button>
+          <button data-value="9">9</button>
+          <button class="operator" data-value="*" aria-label="Multiply">×</button>
+
+          <button data-value="4">4</button>
+          <button data-value="5">5</button>
+          <button data-value="6">6</button>
+          <button class="operator" data-value="-" aria-label="Subtract">−</button>
+
+          <button data-value="1">1</button>
+          <button data-value="2">2</button>
+          <button data-value="3">3</button>
+          <button class="operator" data-value="+" aria-label="Add">+</button>
+
+          <button class="utility" data-action="sign" aria-label="Change sign">±</button>
+          <button data-value="0">0</button>
+          <button data-value=".">.</button>
+          <button class="equals" data-action="equals" aria-label="Equals">=</button>
+        </div>
+      </section>
+      <div class="footer">Parentheses · powers · modulo · factorial · precise precedence</div>
+    </div>
   </main>
 
   <script>
@@ -206,8 +268,24 @@
       const expressionEl = document.getElementById("expression");
       const resultEl = document.getElementById("result");
       const keypad = document.getElementById("keypad");
+      const intro = document.getElementById("intro");
+      const calculatorView = document.getElementById("calculatorView");
+      const startCalculator = document.getElementById("startCalculator");
+      const backToIntro = document.getElementById("backToIntro");
       let expression = "";
       let justEvaluated = false;
+
+      startCalculator.addEventListener("click", () => {
+        intro.hidden = true;
+        calculatorView.hidden = false;
+        keypad.querySelector("button").focus();
+      });
+
+      backToIntro.addEventListener("click", () => {
+        calculatorView.hidden = true;
+        intro.hidden = false;
+        startCalculator.focus();
+      });
 
       function tokenize(input) {
         const tokens = [];
@@ -392,6 +470,7 @@
       });
 
       document.addEventListener("keydown", (event) => {
+        if (calculatorView.hidden) return;
         if (/^[0-9.]$/.test(event.key)) append(event.key);
         else if (["+", "-", "*", "/", "^", "(", ")", "!"].includes(event.key)) append(event.key);
         else if (event.key === "%") append("mod");
