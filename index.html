@@ -3,405 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#b9ddf1">
-  <title>Orbit — Calculator</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-    :root {
-      color-scheme: light;
-      font-family: "Manrope", "Segoe UI", sans-serif;
-      background: #b9ddf1;
-      color: #20394c;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-      --muted: #718697;
-      --panel: rgba(248, 252, 255, .88);
-      --line: rgba(42, 75, 99, .14);
-      --accent: #4a86ad;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      min-width: 320px;
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      overflow-x: hidden;
-      background:
-        radial-gradient(ellipse at 18% 18%, rgba(255, 255, 255, .68), transparent 36%),
-        radial-gradient(ellipse at 82% 78%, rgba(115, 177, 213, .24), transparent 35%),
-        #b9ddf1;
-    }
-
-    body::before, body::after {
-      position: fixed;
-      z-index: -1;
-      width: 340px;
-      height: 340px;
-      border: 1px solid rgba(255, 255, 255, .32);
-      border-radius: 50%;
-      content: "";
-      pointer-events: none;
-    }
-    body::before { top: -190px; right: -80px; box-shadow: 0 0 0 34px rgba(255,255,255,.18), 0 0 0 68px rgba(255,255,255,.1); }
-    body::after { bottom: -240px; left: -100px; width: 430px; height: 430px; }
-
-    .app { width: min(100% - 32px, 390px); padding: 28px 0; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; margin: 0 5px 19px; }
-    .brand { display: flex; gap: 10px; align-items: center; }
-    .brand-mark {
-      display: grid;
-      width: 34px;
-      height: 34px;
-      place-items: center;
-      border: 1px solid rgba(74, 134, 173, .2);
-      border-radius: 12px;
-      background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(255,255,255,.35));
-      color: #4a86ad;
-      font-size: 19px;
-    }
-    .brand-name { font-size: 15px; font-weight: 800; letter-spacing: .04em; }
-    .brand-caption { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-    .keyboard-hint { color: #647d90; font-size: 11px; }
-    .keyboard-hint kbd { padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; background: rgba(255,255,255,.04); font: inherit; }
-
-    .calculator {
-      padding: 20px;
-      border: 1px solid rgba(255,255,255,.8);
-      border-radius: 27px;
-      background: var(--panel);
-      box-shadow: 0 24px 70px rgba(40,83,112,.16), inset 0 1px rgba(255,255,255,.8);
-      backdrop-filter: blur(20px);
-    }
-    .display {
-      min-height: 135px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 13px 5px 20px;
-      overflow: hidden;
-      text-align: right;
-    }
-    .display-label { margin-bottom: 12px; color: #8295a3; font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
-    .expression {
-      min-height: 29px;
-      overflow-x: auto;
-      color: #748a99;
-      font: 16px/1.6 "DM Mono", Consolas, monospace;
-      scrollbar-width: none;
-      white-space: nowrap;
-    }
-    .expression::-webkit-scrollbar { display: none; }
-    .result {
-      min-height: 53px;
-      overflow: hidden;
-      color: #20394c;
-      font-size: clamp(32px, 9vw, 43px);
-      font-weight: 600;
-      letter-spacing: -.055em;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .result.error { color: #b84d55; font-size: 24px; letter-spacing: -.02em; }
-
-    .keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    button {
-      min-width: 0;
-      height: 59px;
-      border: 1px solid transparent;
-      border-radius: 17px;
-      background: #fff;
-      color: #263f52;
-      cursor: pointer;
-      font: 600 18px "Manrope", "Segoe UI", sans-serif;
-      transition: transform .12s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    button:hover { border-color: rgba(74,134,173,.2); background: #f0f8fc; }
-    button:active { transform: scale(.95); }
-    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    button.utility { background: #fff; color: #527d99; font-size: 15px; }
-    button.operator { background: #fff; color: #397ba5; font-size: 22px; }
-    button.equals {
-      background: #fff;
-      box-shadow: 0 5px 14px rgba(40,83,112,.12);
-      color: #286f9c;
-      font-size: 24px;
-    }
-    button.equals:hover { background: #edf7fc; }
-    button.wide { grid-column: span 2; }
-    .footer { margin-top: 17px; color: #647d90; font-size: 10px; text-align: center; letter-spacing: .04em; }
-
-    @media (max-width: 380px) {
-      .calculator { padding: 15px; border-radius: 23px; }
-      .keypad { gap: 8px; }
-      button { height: 54px; border-radius: 15px; }
-      .keyboard-hint { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
-  </style>
+  <meta name="theme-color" content="#d7edfa">
+  <meta name="description" content="A beautiful everyday calculator, plus a quick mental maths game.">
+  <title>Orbit — Calculator & Math Games</title>
+  <link rel="stylesheet" href="styles/app.css">
+  <script src="scripts/calculator.js" defer></script>
 </head>
 <body>
   <main class="app">
     <header class="topbar">
-      <div class="brand">
+      <a class="brand" href="index.html" aria-label="Orbit home">
         <div class="brand-mark" aria-hidden="true">⌁</div>
         <div>
           <div class="brand-name">ORBIT</div>
-          <div class="brand-caption">Everyday calculator</div>
+          <div class="brand-caption">Numbers, made lovely</div>
         </div>
-      </div>
-      <div class="keyboard-hint"><kbd>Enter</kbd> to calculate</div>
+      </a>
+      <a class="top-link" href="game.html">Math Sprint <span aria-hidden="true">↗</span></a>
     </header>
 
-    <section class="calculator" aria-label="Calculator">
-      <div class="display" aria-live="polite" aria-atomic="true">
-        <div class="display-label">Your expression</div>
-        <div class="expression" id="expression">0</div>
-        <div class="result" id="result">0</div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow">A little math. A lot of fun.</div>
+      <h1 id="hero-title">Make numbers move.</h1>
+      <p>Crunch a quick calculation or give your brain a playful little workout. Your next bright idea starts here.</p>
+      <div class="hero-actions">
+        <a class="cta cta-primary" href="game.html">Play a Game <span aria-hidden="true">→</span></a>
+        <a class="cta cta-secondary" href="#calculator">Open Calculator <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="keypad" id="keypad">
-        <button class="utility" data-action="clear" aria-label="Clear all">AC</button>
-        <button class="utility" data-value="(" aria-label="Open parenthesis">(</button>
-        <button class="utility" data-value=")" aria-label="Close parenthesis">)</button>
-        <button class="operator" data-action="backspace" aria-label="Delete last character">⌫</button>
-
-        <button class="utility" data-value="!" aria-label="Factorial">x!</button>
-        <button class="utility" data-value="^" aria-label="Power">xʸ</button>
-        <button class="utility" data-value="mod" aria-label="Modulo">mod</button>
-        <button class="operator" data-value="/" aria-label="Divide">÷</button>
-
-        <button data-value="7">7</button>
-        <button data-value="8">8</button>
-        <button data-value="9">9</button>
-        <button class="operator" data-value="*" aria-label="Multiply">×</button>
-
-        <button data-value="4">4</button>
-        <button data-value="5">5</button>
-        <button data-value="6">6</button>
-        <button class="operator" data-value="-" aria-label="Subtract">−</button>
-
-        <button data-value="1">1</button>
-        <button data-value="2">2</button>
-        <button data-value="3">3</button>
-        <button class="operator" data-value="+" aria-label="Add">+</button>
-
-        <button class="utility" data-action="sign" aria-label="Change sign">±</button>
-        <button data-value="0">0</button>
-        <button data-value=".">.</button>
-        <button class="equals" data-action="equals" aria-label="Equals">=</button>
-      </div>
+      <div class="hero-note"><span aria-hidden="true">✦</span> A 60-second math challenge is waiting for you</div>
     </section>
-    <div class="footer">Parentheses · powers · modulo · factorial · precise precedence</div>
+
+    <section class="calculator-section" id="calculator" aria-labelledby="calculator-title">
+      <div class="section-heading">
+        <h2 id="calculator-title">Quick calculations</h2>
+        <p>Full keyboard support</p>
+      </div>
+      <div class="calculator" aria-label="Calculator">
+        <div class="display" aria-live="polite" aria-atomic="true">
+          <div class="display-label">Your expression</div>
+          <div class="expression" id="expression">0</div>
+          <div class="result" id="result">0</div>
+        </div>
+        <div class="keypad" id="keypad">
+          <button class="utility" data-action="clear" aria-label="Clear all">AC</button>
+          <button class="utility" data-value="(" aria-label="Open parenthesis">(</button>
+          <button class="utility" data-value=")" aria-label="Close parenthesis">)</button>
+          <button class="operator" data-action="backspace" aria-label="Delete last character">⌫</button>
+
+          <button class="utility" data-value="!" aria-label="Factorial">x!</button>
+          <button class="utility" data-value="^" aria-label="Power">xʸ</button>
+          <button class="utility" data-value="mod" aria-label="Modulo">mod</button>
+          <button class="operator" data-value="/" aria-label="Divide">÷</button>
+
+          <button data-value="7">7</button>
+          <button data-value="8">8</button>
+          <button data-value="9">9</button>
+          <button class="operator" data-value="*" aria-label="Multiply">×</button>
+
+          <button data-value="4">4</button>
+          <button data-value="5">5</button>
+          <button data-value="6">6</button>
+          <button class="operator" data-value="-" aria-label="Subtract">−</button>
+
+          <button data-value="1">1</button>
+          <button data-value="2">2</button>
+          <button data-value="3">3</button>
+          <button class="operator" data-value="+" aria-label="Add">+</button>
+
+          <button class="utility" data-action="sign" aria-label="Change sign">±</button>
+          <button data-value="0">0</button>
+          <button data-value=".">.</button>
+          <button class="equals" data-action="equals" aria-label="Equals">=</button>
+        </div>
+      </div>
+      <div class="page-footer">Parentheses · powers · modulo · factorial · precise precedence</div>
+    </section>
   </main>
-
-  <script>
-    (() => {
-      const expressionEl = document.getElementById("expression");
-      const resultEl = document.getElementById("result");
-      const keypad = document.getElementById("keypad");
-      let expression = "";
-      let justEvaluated = false;
-
-      function tokenize(input) {
-        const tokens = [];
-        let i = 0;
-        while (i < input.length) {
-          const rest = input.slice(i);
-          const whitespace = rest.match(/^\s+/);
-          if (whitespace) { i += whitespace[0].length; continue; }
-          const number = rest.match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i);
-          if (number) {
-            const value = Number(number[0]);
-            if (!Number.isFinite(value)) throw new Error("Number is out of range");
-            tokens.push({ type: "number", value });
-            i += number[0].length;
-            continue;
-          }
-          const modulo = rest.match(/^mod/i);
-          if (modulo) {
-            tokens.push({ type: "operator", value: "mod" });
-            i += modulo[0].length;
-            continue;
-          }
-          const char = input[i];
-          if ("+-*/^()!".includes(char)) {
-            tokens.push({ type: "operator", value: char });
-            i++;
-            continue;
-          }
-          throw new Error("Invalid character");
-        }
-        return tokens;
-      }
-
-      function calculate(input) {
-        const tokens = tokenize(input);
-        let position = 0;
-        const peek = () => tokens[position];
-        const take = (value) => {
-          if (peek() && peek().value === value) { position++; return true; }
-          return false;
-        };
-        const checked = (value) => {
-          if (!Number.isFinite(value)) throw new Error("Result is out of range");
-          return value;
-        };
-
-        function primary() {
-          if (take("(")) {
-            const value = addSub();
-            if (!take(")")) throw new Error("Missing closing parenthesis");
-            return value;
-          }
-          if (peek() && peek().type === "number") return tokens[position++].value;
-          throw new Error("Incomplete expression");
-        }
-
-        function factorial(value) {
-          if (value < 0 || !Number.isInteger(value)) throw new Error("Factorial needs a whole number");
-          if (value > 170) throw new Error("Factorial is too large");
-          let result = 1;
-          for (let n = 2; n <= value; n++) result *= n;
-          return result;
-        }
-
-        function postfix() {
-          let value = primary();
-          while (take("!")) value = factorial(value);
-          return value;
-        }
-
-        function power() {
-          const base = postfix();
-          if (take("^")) return checked(base ** unary());
-          return base;
-        }
-
-        function unary() {
-          if (take("+")) return unary();
-          if (take("-")) return checked(-unary());
-          return power();
-        }
-
-        function multiplyDivide() {
-          let value = unary();
-          while (peek() && ["*", "/", "mod"].includes(peek().value)) {
-            const operator = tokens[position++].value;
-            const right = unary();
-            if ((operator === "/" || operator === "mod") && right === 0) {
-              throw new Error("Cannot divide by zero");
-            }
-            if (operator === "*") value *= right;
-            if (operator === "/") value /= right;
-            if (operator === "mod") value %= right;
-            value = checked(value);
-          }
-          return value;
-        }
-
-        function addSub() {
-          let value = multiplyDivide();
-          while (peek() && ["+", "-"].includes(peek().value)) {
-            const operator = tokens[position++].value;
-            const right = multiplyDivide();
-            value = checked(operator === "+" ? value + right : value - right);
-          }
-          return value;
-        }
-
-        if (!tokens.length) throw new Error("Enter an expression");
-        const value = addSub();
-        if (position !== tokens.length) throw new Error("Check the expression");
-        return checked(value);
-      }
-
-      function format(value) {
-        if (Object.is(value, -0)) return "0";
-        return new Intl.NumberFormat("en-US", {
-          maximumSignificantDigits: 12,
-          useGrouping: true
-        }).format(value);
-      }
-
-      function render() {
-        expressionEl.textContent = expression || "0";
-        expressionEl.scrollLeft = expressionEl.scrollWidth;
-        resultEl.classList.remove("error");
-        if (!expression) { resultEl.textContent = "0"; return; }
-        try {
-          resultEl.textContent = format(calculate(expression));
-        } catch (error) {
-          resultEl.textContent = error.message === "Incomplete expression" ? "…" : " ";
-        }
-      }
-
-      function append(value) {
-        if (justEvaluated && /[0-9.(]/.test(value)) expression = "";
-        justEvaluated = false;
-        expression += value;
-        render();
-      }
-
-      function evaluate() {
-        try {
-          const answer = calculate(expression);
-          expression = String(answer);
-          resultEl.textContent = format(answer);
-          expressionEl.textContent = format(answer);
-          justEvaluated = true;
-        } catch (error) {
-          resultEl.textContent = error.message;
-          resultEl.classList.add("error");
-        }
-      }
-
-      function changeSign() {
-        if (!expression) { expression = "-"; render(); return; }
-        try {
-          expression = String(-calculate(expression));
-          justEvaluated = false;
-        } catch {
-          expression = expression.startsWith("-") ? expression.slice(1) : `-(${expression})`;
-        }
-        render();
-      }
-
-      keypad.addEventListener("click", (event) => {
-        const button = event.target.closest("button");
-        if (!button) return;
-        if (button.dataset.value !== undefined) append(button.dataset.value);
-        if (button.dataset.action === "clear") {
-          expression = "";
-          justEvaluated = false;
-          render();
-        }
-        if (button.dataset.action === "backspace") {
-          expression = expression.slice(0, -1);
-          justEvaluated = false;
-          render();
-        }
-        if (button.dataset.action === "sign") changeSign();
-        if (button.dataset.action === "equals") evaluate();
-      });
-
-      document.addEventListener("keydown", (event) => {
-        if (/^[0-9.]$/.test(event.key)) append(event.key);
-        else if (["+", "-", "*", "/", "^", "(", ")", "!"].includes(event.key)) append(event.key);
-        else if (event.key === "%") append("mod");
-        else if (event.key === "Enter" || event.key === "=") { event.preventDefault(); evaluate(); }
-        else if (event.key === "Backspace") { expression = expression.slice(0, -1); justEvaluated = false; render(); }
-        else if (event.key === "Escape" || event.key === "Delete") { expression = ""; justEvaluated = false; render(); }
-      });
-
-      render();
-    })();
-  </script>
 </body>
 </html>

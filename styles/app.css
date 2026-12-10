@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  background: #d7edfa;
+  color: #20394c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --muted: #718697;
+  --panel: rgba(248, 252, 255, .88);
+  --line: rgba(42, 75, 99, .14);
+  --accent: #347fa8;
+  --accent-deep: #24698f;
+  --mint: #dff5e9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(255,255,255,.72), transparent 36%),
+    radial-gradient(ellipse at 82% 78%, rgba(115,177,213,.24), transparent 35%),
+    #d7edfa;
+}
+
+body::before, body::after {
+  position: fixed;
+  z-index: -1;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+body::before { top: -190px; right: -80px; box-shadow: 0 0 0 34px rgba(255,255,255,.2), 0 0 0 68px rgba(255,255,255,.11); }
+body::after { bottom: -240px; left: -100px; width: 430px; height: 430px; }
+
+a { color: inherit; }
+button { font: inherit; }
+
+.app { width: min(100% - 32px, 430px); margin: 0 auto; padding: 28px 0 34px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin: 0 5px 30px; }
+.brand { display: flex; gap: 10px; align-items: center; text-decoration: none; }
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(74,134,173,.2);
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(255,255,255,.35));
+  color: var(--accent);
+  font-size: 19px;
+}
+.brand-name { font-size: 15px; font-weight: 800; letter-spacing: .04em; }
+.brand-caption { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.top-link { color: #557a93; font-size: 12px; font-weight: 700; text-decoration: none; }
+.top-link:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+.hero {
+  position: relative;
+  padding: 28px 25px 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255,255,255,.86), rgba(242,250,255,.62));
+  box-shadow: 0 19px 55px rgba(40,83,112,.1), inset 0 1px rgba(255,255,255,.9);
+}
+.hero::after {
+  position: absolute;
+  top: -51px;
+  right: -40px;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(74,134,173,.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 19px rgba(74,134,173,.035), 0 0 0 38px rgba(74,134,173,.025);
+  content: "";
+  pointer-events: none;
+}
+.eyebrow { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.hero h1 { max-width: 320px; margin: 12px 0 9px; font-size: clamp(30px, 8vw, 39px); line-height: 1.1; letter-spacing: -.055em; }
+.hero p { max-width: 310px; margin: 0; color: #637d90; font-size: 13px; line-height: 1.7; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 21px; }
+.cta {
+  min-height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .14s ease, box-shadow .15s ease, background .15s ease;
+}
+.cta:hover { transform: translateY(-2px); }
+.cta:active { transform: scale(.97); }
+.cta:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cta-primary { background: linear-gradient(145deg, #448db4, #2d749e); box-shadow: 0 7px 17px rgba(45,116,158,.2); color: white; }
+.cta-primary:hover { box-shadow: 0 10px 22px rgba(45,116,158,.28); }
+.cta-secondary { border-color: rgba(74,134,173,.18); background: rgba(255,255,255,.7); color: #356d8e; }
+.cta-secondary:hover { background: #fff; }
+.hero-note { display: flex; align-items: center; gap: 7px; margin-top: 19px; color: #7890a0; font-size: 10px; }
+.hero-note span { color: #3a9a74; font-size: 13px; }
+
+.calculator-section { margin-top: 26px; scroll-margin-top: 20px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; margin: 0 5px 11px; }
+.section-heading h2 { margin: 0; font-size: 16px; letter-spacing: -.03em; }
+.section-heading p { margin: 0; color: var(--muted); font-size: 10px; }
+.calculator {
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.84);
+  border-radius: 25px;
+  background: var(--panel);
+  box-shadow: 0 21px 60px rgba(40,83,112,.13), inset 0 1px rgba(255,255,255,.85);
+  backdrop-filter: blur(20px);
+}
+.display {
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 11px 5px 18px;
+  overflow: hidden;
+  text-align: right;
+}
+.display-label { margin-bottom: 10px; color: #8295a3; font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+.expression { min-height: 27px; overflow-x: auto; color: #748a99; font: 15px/1.6 "DM Mono", Consolas, monospace; scrollbar-width: none; white-space: nowrap; }
+.expression::-webkit-scrollbar { display: none; }
+.result { min-height: 49px; overflow: hidden; color: #20394c; font-size: clamp(32px, 9vw, 42px); font-weight: 600; letter-spacing: -.055em; text-overflow: ellipsis; white-space: nowrap; }
+.result.error { color: #b84d55; font-size: 21px; letter-spacing: -.02em; }
+.keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+.keypad button {
+  min-width: 0;
+  height: 54px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  background: #fff;
+  color: #263f52;
+  cursor: pointer;
+  font: 600 17px "Manrope", "Segoe UI", sans-serif;
+  transition: transform .12s ease, background .15s ease, border-color .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.keypad button:hover { border-color: rgba(74,134,173,.2); background: #f0f8fc; }
+.keypad button:active { transform: scale(.95); }
+.keypad button.utility { color: #527d99; font-size: 14px; }
+.keypad button.operator { color: #397ba5; font-size: 21px; }
+.keypad button.equals { background: #e7f4fb; color: #286f9c; font-size: 23px; }
+.keypad button.equals:hover { background: #d9edf8; }
+.page-footer { margin-top: 17px; color: #647d90; font-size: 10px; text-align: center; letter-spacing: .04em; }
+
+.game-shell { width: min(100% - 32px, 490px); margin: 0 auto; padding: 28px 0 34px; }
+.game-card {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.84);
+  border-radius: 26px;
+  background: var(--panel);
+  box-shadow: 0 21px 60px rgba(40,83,112,.13), inset 0 1px rgba(255,255,255,.85);
+  backdrop-filter: blur(20px);
+}
+.game-intro { margin: 0 3px 20px; }
+.game-intro h1 { margin: 9px 0 7px; font-size: clamp(27px, 7vw, 34px); letter-spacing: -.05em; }
+.game-intro p { margin: 0; color: #637d90; font-size: 12px; line-height: 1.65; }
+.game-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 17px; }
+.stat {
+  min-width: 0;
+  padding: 10px 9px;
+  border: 1px solid rgba(74,134,173,.1);
+  border-radius: 14px;
+  background: rgba(255,255,255,.68);
+}
+.stat-label { color: #7890a0; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.stat-value { margin-top: 4px; font: 600 clamp(16px, 5vw, 20px) "DM Mono", Consolas, monospace; }
+.timer-track { height: 7px; margin-bottom: 19px; overflow: hidden; border-radius: 10px; background: rgba(74,134,173,.12); }
+.timer-bar { width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #60bd91, #a4d884); transition: width 1s linear, background .2s ease; }
+.timer-bar.urgent { background: linear-gradient(90deg, #f1a05d, #e86671); }
+.question-card {
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 1px solid rgba(74,134,173,.1);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255,255,255,.86), rgba(236,247,253,.8));
+  text-align: center;
+}
+.question-label { color: #7890a0; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.question { margin-top: 10px; color: #20394c; font: 500 clamp(31px, 9vw, 43px)/1.2 "DM Mono", Consolas, monospace; letter-spacing: -.06em; }
+.feedback { min-height: 21px; margin-top: 8px; color: #718697; font-size: 11px; font-weight: 700; }
+.feedback.good { color: #32835f; }
+.feedback.bad { color: #b94d59; }
+.answers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 13px; }
+.answer-button {
+  min-height: 53px;
+  border: 1px solid rgba(74,134,173,.13);
+  border-radius: 14px;
+  background: rgba(255,255,255,.86);
+  color: #2a4d64;
+  cursor: pointer;
+  font: 600 18px "DM Mono", Consolas, monospace;
+  transition: transform .12s ease, background .14s ease, border-color .14s ease;
+}
+.answer-key { display: inline-grid; width: 21px; height: 21px; margin-right: 5px; place-items: center; border-radius: 7px; background: #e9f4f9; color: #7591a1; font: 700 10px "Manrope", "Segoe UI", sans-serif; vertical-align: 2px; }
+.answer-button:hover:not(:disabled) { transform: translateY(-2px); border-color: rgba(74,134,173,.4); background: white; }
+.answer-button:disabled { cursor: default; opacity: .8; }
+.answer-button.correct { border-color: #72c59b; background: #e1f6e9; color: #27764f; }
+.answer-button.incorrect { border-color: #e7a2a3; background: #fff0ef; color: #ad4b55; }
+.game-controls { display: flex; justify-content: center; margin-top: 18px; }
+.game-overlay {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(28,55,72,.25);
+  backdrop-filter: blur(5px);
+}
+.game-overlay[hidden] { display: none; }
+.overlay-card {
+  width: min(100%, 340px);
+  padding: 27px 24px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 23px;
+  background: #f8fcff;
+  box-shadow: 0 24px 70px rgba(30,65,87,.2);
+  text-align: center;
+}
+.overlay-icon { font-size: 30px; }
+.overlay-card h2 { margin: 8px 0; font-size: 25px; letter-spacing: -.04em; }
+.overlay-card p { margin: 0; color: #637d90; font-size: 12px; line-height: 1.7; }
+.final-score { margin: 14px 0 18px; color: #347fa8; font: 700 36px "DM Mono", Consolas, monospace; }
+.overlay-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 18px; }
+
+@media (max-width: 380px) {
+  .app, .game-shell { width: min(100% - 24px, 490px); padding-top: 18px; }
+  .hero { padding: 23px 19px; border-radius: 23px; }
+  .calculator { padding: 13px; }
+  .keypad { gap: 7px; }
+  .keypad button { height: 50px; border-radius: 13px; }
+  .game-card { padding: 16px; }
+  .game-stats { gap: 5px; }
+  .stat { padding: 8px 6px; }
+  .stat-label { font-size: 8px; letter-spacing: .08em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
